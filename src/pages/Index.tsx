@@ -5,8 +5,15 @@ import { SettingsDialog } from "@/components/SettingsDialog";
 import { ChangeRequest, SwipeAction } from "@/types/flagsmith";
 import { storage } from "@/lib/storage";
 import { initializeFlagsmith } from "@/lib/flagsmith";
+import {
+  fetchChangeRequests as fetchChangeRequestsApi,
+  approveChangeRequest,
+  rejectChangeRequest,
+  hasAdminApiKey
+} from "@/lib/flagsmithApi";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
+import { demoChangeRequests } from "@/data/demoCards";
 
 const Index = () => {
   const [changeRequests, setChangeRequests] = useState<ChangeRequest[]>([]);
@@ -20,37 +27,27 @@ const Index = () => {
     try {
       await initializeFlagsmith(apiKey);
 
-      // Fetch change requests from Flagsmith API
-      const response = await fetch(
-        'https://api.flagsmith.com/api/v1/environments/change-requests/',
-        {
-          headers: {
-            'X-Environment-Key': apiKey,
-          },
-        }
-      );
+      // Fetch change requests using the API utility
+      const requests = await fetchChangeRequestsApi({
+        environmentKey: apiKey,
+      });
 
-      if (!response.ok) {
-        throw new Error('Failed to fetch change requests');
-      }
-
-      const data = await response.json();
       const skipped = storage.getSkippedRequests();
-      
+
       // Filter out skipped requests
-      const filtered = (data.results || []).filter(
+      const filtered = requests.filter(
         (cr: ChangeRequest) => !skipped.includes(cr.id)
       );
 
       setChangeRequests(filtered);
       setCurrentIndex(0);
-      
+
       if (filtered.length === 0) {
         toast.info('No change requests available');
       }
     } catch (error) {
       console.error('Error fetching change requests:', error);
-      toast.error('Failed to fetch change requests. Check your API key.');
+      toast.error('Failed to fetch change requests. Check your API keys.');
     } finally {
       setLoading(false);
     }
@@ -58,9 +55,11 @@ const Index = () => {
 
   useEffect(() => {
     const apiKey = storage.getApiKey();
-    if (apiKey) {
+    if (apiKey && apiKey !== null) {
       fetchChangeRequests(apiKey);
     } else {
+      // Load demo data when no API key is configured
+      setChangeRequests(demoChangeRequests);
       setLoading(false);
     }
   }, []);
@@ -72,19 +71,35 @@ const Index = () => {
     setSwipeAnimation(action);
 
     const currentRequest = changeRequests[currentIndex];
+    const adminKeyAvailable = hasAdminApiKey();
 
-    // Simulate API calls for approve/reject
+    // Add delay for animation to start
     setTimeout(async () => {
       try {
         if (action === 'approve') {
-          toast.success(`Approved: ${currentRequest.title}`);
+          if (adminKeyAvailable) {
+            // Make actual API call to approve
+            await approveChangeRequest(currentRequest.id);
+            toast.success(`Approved: ${currentRequest.title}`);
+          } else {
+            // Demo mode - just show success
+            toast.success(`Approved: ${currentRequest.title} (Demo mode)`);
+          }
         } else if (action === 'reject') {
-          toast.error(`Rejected: ${currentRequest.title}`);
+          if (adminKeyAvailable) {
+            // Make actual API call to reject
+            await rejectChangeRequest(currentRequest.id);
+            toast.error(`Rejected: ${currentRequest.title}`);
+          } else {
+            // Demo mode - just show rejection
+            toast.error(`Rejected: ${currentRequest.title} (Demo mode)`);
+          }
         } else if (action === 'skip') {
           storage.addSkippedRequest(currentRequest.id);
           toast.info(`Skipped: ${currentRequest.title}`);
         }
 
+        // Move to next card after action completes
         setTimeout(() => {
           setCurrentIndex((prev) => prev + 1);
           setSwipeAnimation(null);
@@ -92,7 +107,8 @@ const Index = () => {
         }, 400);
       } catch (error) {
         console.error(`Failed to ${action} change request:`, error);
-        toast.error(`Failed to ${action} change request`);
+        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
+        toast.error(`Failed to ${action}: ${errorMessage}`);
         setSwipeAnimation(null);
         setIsAnimating(false);
       }
@@ -126,16 +142,6 @@ const Index = () => {
           <div className="text-center space-y-4">
             <Loader2 className="w-12 h-12 animate-spin mx-auto text-primary" />
             <p className="text-muted-foreground">Loading change requests...</p>
-          </div>
-        ) : !apiKey ? (
-          <div className="text-center space-y-4 max-w-md">
-            <div className="w-20 h-20 rounded-full bg-gradient-primary mx-auto flex items-center justify-center">
-              <span className="text-4xl">🚀</span>
-            </div>
-            <h2 className="text-2xl font-bold">Welcome to FlagSwipe</h2>
-            <p className="text-muted-foreground">
-              Configure your Flagsmith API key in settings to get started
-            </p>
           </div>
         ) : !hasRequests || currentIndex >= changeRequests.length ? (
           <div className="text-center space-y-4 max-w-md">

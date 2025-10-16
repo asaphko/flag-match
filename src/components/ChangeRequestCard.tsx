@@ -1,8 +1,8 @@
 import { ChangeRequest } from "@/types/flagsmith";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Calendar, User, Flag } from "lucide-react";
-import { getFlag } from "@/lib/flagsmith";
+import { Calendar, User, Flag, Building2, FolderKanban, Globe } from "lucide-react";
+import { useFlag } from "@/hooks/useFlagsmith";
 
 interface ChangeRequestCardProps {
   changeRequest: ChangeRequest;
@@ -10,7 +10,7 @@ interface ChangeRequestCardProps {
 }
 
 export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardProps) => {
-  const hasVipTreatment = getFlag('vip_card_treatment');
+  const hasVipTreatment = useFlag('vip_card_treatment');
   const formattedDate = new Date(changeRequest.created_at).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
@@ -46,6 +46,25 @@ export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardPro
           </div>
 
           <div className="space-y-3">
+            {changeRequest._metadata && (
+              <>
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Building2 className="w-4 h-4" />
+                  <span>{changeRequest._metadata.organizationName}</span>
+                </div>
+
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <FolderKanban className="w-4 h-4" />
+                  <span>{changeRequest._metadata.projectName}</span>
+                </div>
+
+                <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                  <Globe className="w-4 h-4" />
+                  <span>{changeRequest._metadata.environmentName}</span>
+                </div>
+              </>
+            )}
+
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <User className="w-4 h-4" />
               <span>

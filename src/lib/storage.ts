@@ -1,5 +1,6 @@
 const STORAGE_KEYS = {
   API_KEY: 'flagsmith_api_key',
+  ADMIN_API_KEY: 'flagsmith_admin_api_key',
   SKIPPED_REQUESTS: 'skipped_change_requests',
 } as const;
 
@@ -10,6 +11,14 @@ export const storage = {
 
   setApiKey: (apiKey: string): void => {
     localStorage.setItem(STORAGE_KEYS.API_KEY, apiKey);
+  },
+
+  getAdminApiKey: (): string | null => {
+    return localStorage.getItem(STORAGE_KEYS.ADMIN_API_KEY);
+  },
+
+  setAdminApiKey: (apiKey: string): void => {
+    localStorage.setItem(STORAGE_KEYS.ADMIN_API_KEY, apiKey);
   },
 
   getSkippedRequests: (): string[] => {
