@@ -47,16 +47,26 @@ export default {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))",
         },
-        sidebar: {
-          DEFAULT: "hsl(var(--sidebar-background))",
-          foreground: "hsl(var(--sidebar-foreground))",
-          primary: "hsl(var(--sidebar-primary))",
-          "primary-foreground": "hsl(var(--sidebar-primary-foreground))",
-          accent: "hsl(var(--sidebar-accent))",
-          "accent-foreground": "hsl(var(--sidebar-accent-foreground))",
-          border: "hsl(var(--sidebar-border))",
-          ring: "hsl(var(--sidebar-ring))",
+        approve: {
+          DEFAULT: "hsl(var(--approve))",
+          foreground: "hsl(var(--approve-foreground))",
         },
+        reject: {
+          DEFAULT: "hsl(var(--reject))",
+          foreground: "hsl(var(--reject-foreground))",
+        },
+        skip: {
+          DEFAULT: "hsl(var(--skip))",
+          foreground: "hsl(var(--skip-foreground))",
+        },
+      },
+      backgroundImage: {
+        'gradient-primary': 'var(--gradient-primary)',
+        'gradient-card': 'var(--gradient-card)',
+      },
+      boxShadow: {
+        'card': 'var(--shadow-card)',
+        'glow': 'var(--shadow-glow)',
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -80,10 +90,42 @@ export default {
             height: "0",
           },
         },
+        "slide-in": {
+          from: {
+            transform: "translateY(20px) scale(0.95)",
+            opacity: "0",
+          },
+          to: {
+            transform: "translateY(0) scale(1)",
+            opacity: "1",
+          },
+        },
+        "swipe-left": {
+          to: {
+            transform: "translateX(-150%) rotate(-20deg)",
+            opacity: "0",
+          },
+        },
+        "swipe-right": {
+          to: {
+            transform: "translateX(150%) rotate(20deg)",
+            opacity: "0",
+          },
+        },
+        "swipe-up": {
+          to: {
+            transform: "translateY(-150%) scale(0.8)",
+            opacity: "0",
+          },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "slide-in": "slide-in 0.3s ease-out",
+        "swipe-left": "swipe-left 0.4s ease-out forwards",
+        "swipe-right": "swipe-right 0.4s ease-out forwards",
+        "swipe-up": "swipe-up 0.4s ease-out forwards",
       },
     },
   },
