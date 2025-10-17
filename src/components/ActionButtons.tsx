@@ -17,7 +17,7 @@ export const ActionButtons = ({ onReject, onApprove, onSkip, disabled }: ActionB
         size="lg"
         className="rounded-full w-16 h-16 bg-reject hover:bg-reject/90 text-reject-foreground shadow-lg hover:scale-110 transition-transform"
       >
-        <X className="w-8 h-8" />
+        <X className="w-8 h-3" />
       </Button>
 
       <Button
@@ -26,7 +26,7 @@ export const ActionButtons = ({ onReject, onApprove, onSkip, disabled }: ActionB
         size="lg"
         className="rounded-full w-16 h-16 bg-skip hover:bg-skip/90 text-skip-foreground shadow-lg hover:scale-110 transition-transform"
       >
-        <SkipForward className="w-6 h-6" />
+        <SkipForward className="w-6 h-3" />
       </Button>
 
       <Button
@@ -35,7 +35,7 @@ export const ActionButtons = ({ onReject, onApprove, onSkip, disabled }: ActionB
         size="lg"
         className="rounded-full w-16 h-16 bg-approve hover:bg-approve/90 text-approve-foreground shadow-lg hover:scale-110 transition-transform"
       >
-        <Check className="w-8 h-8" />
+        <Check className="w-8 h-3" />
       </Button>
     </div>
   );

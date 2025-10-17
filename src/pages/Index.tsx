@@ -161,7 +161,7 @@ const Index = () => {
               </span>
             </div>
             
-            <div className="relative h-[600px] perspective-1000">
+            <div className="relative h-[300px] perspective-1000">
               <div
                 className={`
                   absolute inset-0 transition-all duration-400

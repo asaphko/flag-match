@@ -21,7 +21,7 @@ export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardPro
   return (
     <Card 
       className={`
-        relative w-full max-w-md h-[600px] p-8 
+        relative w-full max-w-md h-[300px] p-8 
         bg-gradient-card border-border/50
         shadow-card
         ${hasVipTreatment ? 'shadow-glow border-primary/50 ring-2 ring-primary/20' : ''}
