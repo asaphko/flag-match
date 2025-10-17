@@ -102,9 +102,15 @@ export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardPro
         </div>
 
         <div className="pt-6 border-t border-border/50">
-          <p className="text-xs text-muted-foreground text-center">
-            Swipe or use buttons below
-          </p>
+            {useFlag('uppercase_swipe_hint') ? (
+            <p className="text-xs text-center font-bold uppercase">
+              SWIPE OR USE BUTTONS BELOW
+            </p>
+            ) : (
+            <p className="text-xs text-muted-foreground text-center">
+              Swipe or use buttons below
+            </p>
+            )}
         </div>
       </div>
     </Card>
