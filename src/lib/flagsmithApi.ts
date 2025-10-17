@@ -19,8 +19,6 @@ const getHeaders = (options: FlagsmithApiOptions = {}) => {
     throw new Error('Admin API key is required for this operation');
   }
 
-  console.log(key)
-
   return {
     'Content-Type': 'application/json',
     'Authorization': key,
@@ -95,12 +93,11 @@ const fetchEnvironmentChangeRequests = async (
   environmentApiKey: string,
   options: FlagsmithApiOptions = {}
 ): Promise<ChangeRequest[]> => {
+  //console.log(`waiting with envApiKey ${environmentApiKey}`)
   const response = await fetch(
-    `${FLAGSMITH_API_BASE}/environments/${environmentApiKey}/list-change-requests/`,
+    `${FLAGSMITH_API_BASE}/environments/${environmentApiKey}/list-change-requests/?committed=false`,
     {
-      headers: {
-        'X-Environment-Key': environmentApiKey,
-      },
+      headers: getHeaders(options),
     }
   );
 
@@ -125,28 +122,28 @@ export const fetchChangeRequests = async (
   }
 
   try {
-    console.log('Fetching organizations...');
+    //console.log('Fetching organizations...');
     const organizations = await fetchOrganizations(options);
-    console.log(`Found ${organizations.length} organizations`);
+    //console.log(`Found ${organizations.length} organizations`);
 
     const allChangeRequests: ChangeRequest[] = [];
 
     for (const org of organizations) {
-      console.log(`Fetching projects for organization: ${org.name} (${org.id})`);
+      //console.log(`Fetching projects for organization: ${org.name} (${org.id})`);
       const projects = await fetchProjects(org.id, options);
-      console.log(`Found ${projects.length} projects in ${org.name}`);
+      //console.log(`Found ${projects.length} projects in ${org.name}`);
 
       for (const project of projects) {
-        console.log(`Fetching environments for project: ${project.name} (${project.id})`);
+        //console.log(`Fetching environments for project: ${project.name} (${project.id})`);
         const environments = await fetchEnvironments(project.id, options);
-        console.log(`Found ${environments.length} environments in ${project.name}`);
+        //console.log(`Found ${environments.length} environments in ${project.name}`);
 
         for (const environment of environments) {
-          console.log(`Fetching change requests for environment: ${environment.name} (${environment.api_key})`);
+          //console.log(`Fetching change requests for environment: ${environment.name} (${environment.api_key})`);
 
           try {
             const changeRequests = await fetchEnvironmentChangeRequests(environment.api_key, options);
-            console.log(`Found ${changeRequests.length} change requests in ${environment.name}`);
+            //console.log(`Found ${changeRequests.length} change requests in ${environment.name}`);
 
             // Add organization, project, and environment metadata to each change request
             const enrichedRequests = changeRequests.map((cr) => ({
@@ -186,15 +183,9 @@ export const approveChangeRequest = async (
   changeRequestId: string,
   options: FlagsmithApiOptions = {}
 ): Promise<void> => {
-  const environmentKey = options.environmentKey || storage.getApiKey();
-
-  if (!environmentKey) {
-    throw new Error('Environment API key is required');
-  }
-
   try {
     const response = await fetch(
-      `${FLAGSMITH_API_BASE}/environments/change-requests/${changeRequestId}/commit/`,
+      `${FLAGSMITH_API_BASE}/features/workflows/change-requests/${changeRequestId}/approve/`,
       {
         method: 'POST',
         headers: getHeaders(options),

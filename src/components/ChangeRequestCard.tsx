@@ -17,6 +17,8 @@ export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardPro
     year: 'numeric',
   });
 
+  console.log(changeRequest);
+
   return (
     <Card 
       className={`
@@ -77,7 +79,7 @@ export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardPro
               <span>{formattedDate}</span>
             </div>
 
-            {changeRequest.feature_states.length > 0 && (
+            {changeRequest.feature_states && changeRequest.feature_states.length > 0 && (
               <div className="space-y-2">
                 <div className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Flag className="w-4 h-4" />
