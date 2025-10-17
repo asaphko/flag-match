@@ -13,7 +13,7 @@ export const useFlag = (flagName: string): boolean => {
     updateFlag();
 
     // Poll for changes (Flagsmith will trigger onChange in the init config)
-    const interval = setInterval(updateFlag, 1000);
+    const interval = setInterval(updateFlag, 3000);
 
     return () => clearInterval(interval);
   }, [flagName]);
@@ -36,7 +36,7 @@ export const useFlagValue = <T = string>(
     updateValue();
 
     // Poll for changes
-    const interval = setInterval(updateValue, 1000);
+    const interval = setInterval(updateValue, 3000);
 
     return () => clearInterval(interval);
   }, [flagName, defaultValue]);
@@ -57,7 +57,7 @@ export const useFlags = () => {
     updateFlags();
 
     // Poll for changes
-    const interval = setInterval(updateFlags, 1000);
+    const interval = setInterval(updateFlags, 3000);
 
     return () => clearInterval(interval);
   }, []);

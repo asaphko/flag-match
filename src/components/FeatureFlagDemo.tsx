@@ -21,7 +21,7 @@ export const FeatureFlagDemo = () => {
   const { isReady, isLoading, flags } = useFlagsmithContext();
 
   // Example 4: Using useFlags hook for multiple flags
-  const { hasFlag, getValue } = useFlags();
+  const { hasFlag } = useFlags();
 
   if (isLoading) {
     return (

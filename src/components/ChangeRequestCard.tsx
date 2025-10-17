@@ -11,13 +11,12 @@ interface ChangeRequestCardProps {
 
 export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardProps) => {
   const hasVipTreatment = useFlag('vip_card_treatment');
+  const hasSwipeHint = useFlag('uppercase_swipe_hint');
   const formattedDate = new Date(changeRequest.created_at).toLocaleDateString('en-US', {
     month: 'short',
     day: 'numeric',
     year: 'numeric',
   });
-
-  console.log(changeRequest);
 
   return (
     <Card 
@@ -102,7 +101,7 @@ export const ChangeRequestCard = ({ changeRequest, style }: ChangeRequestCardPro
         </div>
 
         <div className="pt-6 border-t border-border/50">
-            {useFlag('uppercase_swipe_hint') ? (
+            {hasSwipeHint ? (
             <p className="text-xs text-center font-bold uppercase">
               SWIPE OR USE BUTTONS BELOW
             </p>
